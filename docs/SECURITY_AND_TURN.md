@@ -1,10 +1,11 @@
-# Security, Privacy & TURN Relay Configuration
+﻿# Security, Privacy & TURN Relay Configuration
 
 ## 1. Security Architecture
 
 ### Authentication & Session Validation
 - **Passwords**: Hashed with `bcrypt` (10 salt rounds).
 - **Session Tokens**: Signed HMAC-SHA256 JWT tokens with 7-day expiration.
+- **JWT Secret**: `JWT_SECRET` must be unique and at least 32 characters. Token creation and verification fail when it is missing or too short. Keep it out of source control.
 - **WebSocket Handshake**: Every WebSocket connection requires a valid JWT token in either the initial query string (`/ws?token=<jwt>`) or within an explicit `auth` frame before any signaling messages are processed.
 - **Signaling Message Authorization**: Peers can only send SDP offers, answers, and ICE candidates to active call participants. Unrelated clients cannot inject media or eavesdrop on call metadata.
 
@@ -17,7 +18,7 @@
 
 ## 2. STUN & TURN Relay Deployment
 
-In peer-to-peer WebRTC, direct connections fail when users are behind symmetric NATs or strict cellular firewalls (often 10–20% of mobile connections). A TURN (Traversal Using Relays around NAT, RFC 5766) server guarantees connectivity.
+In peer-to-peer WebRTC, direct connections can fail when users are behind symmetric NATs or strict cellular firewalls. A TURN (Traversal Using Relays around NAT, RFC 5766) server can relay media when direct connectivity fails, with additional bandwidth and hosting costs.
 
 ### Option A: Self-Hosted Coturn on Ubuntu/Debian
 

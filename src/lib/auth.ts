@@ -1,4 +1,4 @@
-const { hashPassword, verifyPassword, createToken, verifyToken, JWT_SECRET } = require('../../server/auth.js');
+const { hashPassword, verifyPassword, createToken, verifyToken } = require('../../server/auth.js');
 
 export interface AuthUser {
   id: string;
@@ -6,4 +6,4 @@ export interface AuthUser {
   displayName: string;
 }
 
-export { hashPassword, verifyPassword, createToken, verifyToken, JWT_SECRET };
+export { hashPassword, verifyPassword, createToken, verifyToken };

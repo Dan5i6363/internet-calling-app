@@ -1,5 +1,6 @@
 const { test, describe } = require('node:test');
 const assert = require('node:assert');
+process.env.JWT_SECRET ||= require('node:crypto').randomBytes(32).toString('hex');
 const fs = require('fs');
 const path = require('path');
 const { dbStore } = require('../server/db');

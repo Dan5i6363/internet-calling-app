@@ -1,7 +1,13 @@
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'dev_secure_jwt_secret_calling_app_2026_xyz987654321';
+function getJwtSecret() {
+  const secret = process.env.JWT_SECRET;
+  if (!secret || secret.length < 32) {
+    throw new Error('JWT_SECRET must be configured with at least 32 characters.');
+  }
+  return secret;
+}
 
 function hashPassword(password) {
   return bcrypt.hashSync(password, 10);
@@ -12,12 +18,13 @@ function verifyPassword(password, hash) {
 }
 
 function createToken(payload) {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: '7d' });
+  return jwt.sign(payload, getJwtSecret(), { expiresIn: '7d' });
 }
 
 function verifyToken(token) {
+  const secret = getJwtSecret();
   try {
-    return jwt.verify(token, JWT_SECRET);
+    return jwt.verify(token, secret);
   } catch (err) {
     return null;
   }
@@ -28,5 +35,4 @@ module.exports = {
   verifyPassword,
   createToken,
   verifyToken,
-  JWT_SECRET,
 };
