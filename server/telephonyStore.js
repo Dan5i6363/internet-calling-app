@@ -2,7 +2,9 @@ const fs = require('fs');
 const path = require('path');
 const { dbStore } = require('./db');
 
-const DATA_DIR = path.join(process.cwd(), 'data');
+const DATA_DIR = process.env.VOIPIFY_DATA_DIR
+  ? path.resolve(process.env.VOIPIFY_DATA_DIR)
+  : path.join(process.cwd(), 'data');
 const TELEPHONY_DB_FILE = path.join(DATA_DIR, 'telephony_db.json');
 
 if (!fs.existsSync(DATA_DIR)) {

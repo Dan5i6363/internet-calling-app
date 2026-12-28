@@ -29,3 +29,5 @@ data/
 *.tsbuildinfo
 next-env.d.ts
 .neon
+__pycache__/
+*.pyc
