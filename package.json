@@ -9,7 +9,7 @@
     "build": "next build",
     "start": "node server.js",
     "lint": "eslint .",
-    "test": "node scripts/verify_imports.js && node --test tests/auth_security.test.js && node --test tests/calling_app.test.js && node --test tests/telephony.test.js && node --test tests/robustness.test.js"
+    "test": "node scripts/verify_imports.js && node --test tests/auth_security.test.js && node --test tests/call_state_machine.test.js && node --test tests/calling_app.test.js && node --test tests/signaling_security.test.js && node --test tests/messaging_persistence.test.js && node --test tests/sam_integration.test.js && node --test tests/telephony.test.js && node --test tests/robustness.test.js"
   },
   "dependencies": {
     "@neon/config": "^1.9.5",
