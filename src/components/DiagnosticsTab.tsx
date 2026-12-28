@@ -18,6 +18,7 @@ export const DiagnosticsTab: React.FC = () => {
   const [iceStatus, setIceStatus] = useState<string>('Not tested');
   const [iceCandidatesFound, setIceCandidatesFound] = useState<string[]>([]);
   const [isIceTesting, setIsIceTesting] = useState(false);
+  const [turnInfo, setTurnInfo] = useState<string>('Not checked');
 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -53,8 +54,9 @@ export const DiagnosticsTab: React.FC = () => {
       };
 
       checkVolume();
+      setAudioLevel(0);
     } catch (err: any) {
-      alert(`Mic test failed: ${err.message}`);
+      setIceStatus(`Mic test failed: ${err.message}`);
     }
   };
 
@@ -85,6 +87,9 @@ export const DiagnosticsTab: React.FC = () => {
         },
       });
       const data = await res.json();
+      setTurnInfo(
+        data.turnConfigured ? `TURN configured (${data.turnMode})` : 'STUN only (no TURN relay)'
+      );
       const iceServers = data.iceServers || [{ urls: 'stun:stun.l.google.com:19302' }];
 
       const pc = new RTCPeerConnection({ iceServers });
@@ -182,6 +187,9 @@ export const DiagnosticsTab: React.FC = () => {
 
         <div className="text-xs text-slate-400">
           Status: <span className="text-emerald-400 font-medium">{iceStatus}</span>
+        </div>
+        <div className="text-xs text-slate-400">
+          Relay: <span className="text-amber-400 font-medium">{turnInfo}</span>
         </div>
 
         {iceCandidatesFound.length > 0 && (

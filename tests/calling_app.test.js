@@ -1,5 +1,6 @@
 const { test, describe, before, after } = require('node:test');
 const assert = require('node:assert');
+process.env.JWT_SECRET ||= require('node:crypto').randomBytes(32).toString('hex');
 const http = require('http');
 const WebSocket = require('ws');
 const { dbStore } = require('../server/db');

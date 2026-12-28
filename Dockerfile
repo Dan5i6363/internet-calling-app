@@ -21,7 +21,7 @@ COPY --from=builder /app/.next ./.next
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/server ./server
 COPY --from=builder /app/server.js ./server.js
-COPY --from=builder /app/data ./data
+RUN mkdir -p /app/data
 
 EXPOSE 3000
 
